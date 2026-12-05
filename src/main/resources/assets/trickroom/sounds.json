@@ -4,5 +4,11 @@
       "trickroom:item/trick_room"
     ],
     "subtitle": "subtitle.trickroom.trick_room"
+  },
+  "exalted_trick_room": {
+    "sounds": [
+      "trickroom:item/exalted_trick_room"
+    ],
+    "subtitle": "subtitle.trickroom.exalted_trick_room"
   }
 }

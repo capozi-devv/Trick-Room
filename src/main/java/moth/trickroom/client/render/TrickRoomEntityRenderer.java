@@ -17,6 +17,8 @@ import net.minecraft.util.math.MathHelper;
 import net.minecraft.util.math.Vec3d;
 import org.joml.Matrix4f;
 
+import java.util.List;
+
 public class TrickRoomEntityRenderer extends EntityRenderer<TrickRoomEntity, EntityRenderState> {
     private static final double VISUAL_INSET = 1.0D / 32.0D;
     private static final double RENDER_QUERY_RANGE = 192.0D;
@@ -51,17 +53,30 @@ public class TrickRoomEntityRenderer extends EntityRenderer<TrickRoomEntity, Ent
         Vec3d cameraPos = context.worldState().cameraRenderState.pos;
         Box queryBox = new Box(cameraPos, cameraPos).expand(RENDER_QUERY_RANGE);
         MatrixStack matrices = context.matrices();
-        VertexConsumer consumer = context.consumers().getBuffer(TrickRoomShaders.trickRoom());
         float tickDelta = client.getRenderTickCounter().getTickProgress(false);
 
         matrices.push();
         matrices.translate(-cameraPos.x, -cameraPos.y, -cameraPos.z);
         Matrix4f matrix = matrices.peek().getPositionMatrix();
-        for (TrickRoomEntity room : client.world.getEntitiesByType(
+        // One pass per colour: each render layer's buffer has to be filled in one go.
+        for (boolean exalted : new boolean[]{false, true}) {
+            renderRooms(context, client, matrix, queryBox, tickDelta, exalted);
+        }
+        matrices.pop();
+    }
+
+    private static void renderRooms(WorldRenderContext context, MinecraftClient client, Matrix4f matrix,
+                                    Box queryBox, float tickDelta, boolean exalted) {
+        List<TrickRoomEntity> rooms = client.world.getEntitiesByType(
                 ModEntityTypes.TRICK_ROOM,
                 queryBox,
-                room -> room.hasRoomBounds() && room.getRoomBounds().intersects(queryBox)
-        )) {
+                room -> room.isExalted() == exalted && room.hasRoomBounds() && room.getRoomBounds().intersects(queryBox)
+        );
+        if (rooms.isEmpty()) {
+            return;
+        }
+        VertexConsumer consumer = context.consumers().getBuffer(TrickRoomShaders.trickRoom(exalted));
+        for (TrickRoomEntity room : rooms) {
             float fadeAlpha = room.isFadingOut() ? room.getFadeAlpha(tickDelta) : 0.75F;
             if (fadeAlpha <= 0.0F) {
                 continue;
@@ -69,7 +84,6 @@ public class TrickRoomEntityRenderer extends EntityRenderer<TrickRoomEntity, Ent
             int alpha = MathHelper.clamp(Math.round(fadeAlpha * 255.0F), 0, 255);
             emitTexturedFaces(consumer, matrix, room.getRoomBounds().contract(VISUAL_INSET), alpha);
         }
-        matrices.pop();
     }
 
     @Override

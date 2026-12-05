@@ -8,6 +8,7 @@ import net.minecraft.client.render.RenderTickCounter;
 public final class FlashOverlayRenderer {
     private static final long FLASH_DURATION_MS = 2500L;
     private static long flashStartTime = 0L;
+    private static int flashColor = 0x03fcfc;
 
     private FlashOverlayRenderer() {
     }
@@ -24,12 +25,13 @@ public final class FlashOverlayRenderer {
                     0,
                     drawContext.getScaledWindowWidth(),
                     drawContext.getScaledWindowHeight(),
-                    ((int) (alpha * 255) << 24) | 0x03fcfc
+                    ((int) (alpha * 255) << 24) | flashColor
             );
         });
     }
 
-    public static void triggerFlash() {
+    public static void triggerFlash(boolean exalted) {
+        flashColor = exalted ? 0xfc0303 : 0x03fcfc;
         flashStartTime = System.currentTimeMillis();
     }
 

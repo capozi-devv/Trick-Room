@@ -15,7 +15,8 @@ public abstract class MinecraftClientMixin {
     @Inject(method = "doAttack", at = @At("HEAD"))
     private void trickroom$cycleModeOnAirAttack(CallbackInfoReturnable<Boolean> cir) {
         MinecraftClient client = (MinecraftClient) (Object) this;
-        if (client.player == null || !client.player.getMainHandStack().isOf(ModItems.TRICK_ROOM)) {
+        if (client.player == null || !(client.player.getMainHandStack().isOf(ModItems.TRICK_ROOM)
+                || client.player.getMainHandStack().isOf(ModItems.EXALTED_TRICK_ROOM))) {
             return;
         }
         if (client.crosshairTarget == null || client.crosshairTarget.getType() == HitResult.Type.MISS) {

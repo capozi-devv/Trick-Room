@@ -39,6 +39,7 @@ public final class TrickRoomMod implements ModInitializer {
         ModStatusEffects.register();
         ModEntityTypes.register();
         DataComponentTypeInit.init();
+        moth.trickroom.ability.Crunch.register();
         PayloadTypeRegistry.playC2S().register(TrickRoomModePacket.ID, TrickRoomModePacket.CODEC);
         PayloadTypeRegistry.playS2C().register(TrickRoomFlashPacket.ID, TrickRoomFlashPacket.CODEC);
         ServerPlayNetworking.registerGlobalReceiver(TrickRoomModePacket.ID, TrickRoomModePacket::receive);
@@ -56,7 +57,7 @@ public final class TrickRoomMod implements ModInitializer {
         }
 
         ServerLifecycleEvents.SERVER_STARTED.register((s)->{
-            trickRoomEntities.clear(); // resets the entity cache for singleplayer
+            trickRoomEntities.clear();
         });
     }
 

@@ -33,7 +33,7 @@ public record TrickRoomModePacket() implements CustomPayload {
         context.server().execute(() -> {
             ServerPlayerEntity player = context.player();
             ItemStack stack = player.getMainHandStack();
-            if (!stack.isOf(ModItems.TRICK_ROOM) || player.getItemCooldownManager().isCoolingDown(stack)) {
+            if (!(stack.isOf(ModItems.TRICK_ROOM) || stack.isOf(ModItems.EXALTED_TRICK_ROOM)) || player.getItemCooldownManager().isCoolingDown(stack)) {
                 return;
             }
 

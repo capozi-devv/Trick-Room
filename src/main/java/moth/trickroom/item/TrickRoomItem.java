@@ -75,7 +75,9 @@ public class TrickRoomItem extends Item {
                               Consumer<Text> tooltip, TooltipType type) {
         Text mode = switch (getAbilityMode(stack)) {
             case PUSH_MODE -> Text.literal("[Push]").formatted(Formatting.AQUA);
-            case FREEZE_MODE -> Text.literal("[Freeze]").formatted(Formatting.DARK_PURPLE);
+            case FREEZE_MODE -> this instanceof ExaltedTrickRoomItem
+                    ? Text.literal("[Crunch]").formatted(Formatting.DARK_RED)
+                    : Text.literal("[Freeze]").formatted(Formatting.DARK_PURPLE);
             default -> Text.literal("[Swap]").formatted(Formatting.GOLD);
         };
         tooltip.accept(Text.translatable("tooltip.trickroom.trick_room").formatted(Formatting.GRAY).append(mode));
@@ -118,11 +120,12 @@ public class TrickRoomItem extends Item {
         }
         return use(context.getWorld(), player, context.getHand());
     }
-
     private boolean activateMode(ServerWorld world, PlayerEntity user, TrickRoomEntity room, int mode) {
         return switch (mode) {
             case PUSH_MODE -> pushEntities(world, user, room);
-            case FREEZE_MODE -> freezePlayers(world, user, room);
+            case FREEZE_MODE -> this instanceof ExaltedTrickRoomItem
+                    ? moth.trickroom.ability.Crunch.cast(world, user, room)
+                    : freezePlayers(world, user, room);
             default -> swapWithRandomLivingEntity(world, user, room);
         };
     }
@@ -188,14 +191,19 @@ public class TrickRoomItem extends Item {
             }
             return;
         }
+        boolean exalted = this instanceof ExaltedTrickRoomItem;
         TrickRoomEntity room = TrickRoomEntity.create(serverWorld, player.getBlockPos());
+        room.setExalted(exalted);
         if (serverWorld.spawnEntity(room)) {
             NbtCompound nbt = TrickRoomNbt.getOrCreate(stack);
             TrickRoomNbt.putUuid(nbt, ROOM_UUID_KEY, room.getUuid());
             TrickRoomNbt.set(stack, nbt);
-            serverWorld.playSound(null, room.getBlockPos(), ModSounds.TRICK_ROOM_SPAWN, SoundCategory.PLAYERS, 7.0F, 1.0F);
-            TrickRoomFlashPacket.sendToNearby(serverWorld, player);
+            serverWorld.playSound(null, room.getBlockPos(), exalted ? ModSounds.EXALTED_TRICK_ROOM_SPAWN : ModSounds.TRICK_ROOM_SPAWN, SoundCategory.PLAYERS, 7.0F, 1.0F);
+            TrickRoomFlashPacket.sendToNearby(serverWorld, player, exalted);
             room.unaffected = stack.get(DataComponentTypeInit.UNAFFECTED_PLAYERS);
+            if (exalted) {
+                EchoOfTheRetrosonusItem.grant(player, room.getUuid());
+            }
         }
 
         if (!player.getAbilities().creativeMode) {
@@ -216,6 +224,7 @@ public class TrickRoomItem extends Item {
                 Entity entity = candidateWorld.getEntity(roomUuid);
                 if (entity instanceof TrickRoomEntity room) {
                     room.beginFadeOut();
+                    EchoOfTheRetrosonusItem.revoke(server, roomUuid);
                     if (isTemporary(stack)) {
                         stack.decrement(1);
                     }

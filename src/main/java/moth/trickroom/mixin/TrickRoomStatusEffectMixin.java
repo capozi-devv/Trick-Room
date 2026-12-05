@@ -78,7 +78,11 @@ public abstract class TrickRoomStatusEffectMixin {
         if (TrickRoomMod.trickRoomEntities.isEmpty()) return effect;
         LivingEntity entity = (LivingEntity) (Object) this;
         if (!ModStatusEffects.isRoomReversalDisabled() && TrickRoomCollision.entityInsideAnyRoom(entity)) {
-            return ModStatusEffects.reverse(effect);
+            // Where rooms overlap, the exalted one wins.
+            boolean exalted = TrickRoomMod.trickRoomEntities.stream().anyMatch(room -> room.isExalted()
+                    && !room.isRemoved() && !room.isFadingOut()
+                    && room.getEntityWorld() == entity.getEntityWorld() && room.contains(entity));
+            return exalted ? ModStatusEffects.shift(effect) : ModStatusEffects.reverse(effect);
         }
         return effect;
     }

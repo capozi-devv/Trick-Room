@@ -4,6 +4,7 @@
   "compatibilityLevel": "JAVA_21",
   "mixins": [
     "CraftingScreenHandlerMixin",
+    "EchoItemEntityMixin",
     "ItemMixin",
     "TrickRoomBlockViewRaycastMixin",
     "TrickRoomEntityCollisionMixin",

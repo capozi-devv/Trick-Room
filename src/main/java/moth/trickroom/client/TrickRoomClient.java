@@ -1,6 +1,5 @@
 package moth.trickroom.client;
 
-import moth.trickroom.TrickRoomMod;
 import moth.trickroom.client.render.FlashOverlayRenderer;
 import moth.trickroom.client.render.TrickRoomShaders;
 import moth.trickroom.client.render.TrickRoomEntityRenderer;
@@ -19,8 +18,8 @@ import net.minecraft.client.render.entity.EntityRendererFactories;
 import net.minecraft.entity.player.ItemCooldownManager;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
+import net.minecraft.registry.Registries;
 import net.minecraft.text.Text;
-import net.minecraft.util.Identifier;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.List;
@@ -31,7 +30,7 @@ public class TrickRoomClient implements ClientModInitializer {
         TrickRoomShaders.register();
         EntityRendererFactories.register(ModEntityTypes.TRICK_ROOM, TrickRoomEntityRenderer::new);
         ClientPlayNetworking.registerGlobalReceiver(TrickRoomFlashPacket.ID, (payload, context) ->
-                context.client().execute(FlashOverlayRenderer::triggerFlash)
+                context.client().execute(() -> FlashOverlayRenderer.triggerFlash(payload.exalted()))
         );
         FlashOverlayRenderer.init();
         WorldRenderEvents.BEFORE_TRANSLUCENT.register(TrickRoomEntityRenderer::renderLast);
@@ -41,20 +40,21 @@ public class TrickRoomClient implements ClientModInitializer {
             }
         });
         ItemTooltipCallback.EVENT.register((stack, context, type, text) -> {
-            addCooldownText(ModItems.TRICK_ROOM, text, stack);
+            addCooldownText(ModItems.TRICK_ROOM, text, stack, 0x03fcfc);
+            addCooldownText(ModItems.EXALTED_TRICK_ROOM, text, stack, 0xfc0303);
         });
     }
-    private static void addCooldownText(Item item, List<Text> tooltipList, @NotNull ItemStack itemStack) {
+    private static void addCooldownText(Item item, List<Text> tooltipList, @NotNull ItemStack itemStack, int color) {
         if (!itemStack.isOf(item)) return;
         ItemCooldownManager itemCooldownManager = MinecraftClient.getInstance().player.getItemCooldownManager();
         if (itemCooldownManager.isCoolingDown(itemStack)) {
-            ItemCooldownManager.Entry knifeEntry = itemCooldownManager.entries.get(TrickRoomMod.id("trick_room"));
+            ItemCooldownManager.Entry knifeEntry = itemCooldownManager.entries.get(Registries.ITEM.getId(item));
             int timeLeft = knifeEntry.endTick - itemCooldownManager.tick;
             if (timeLeft > 0) {
                 int minutes = (int) Math.floor((double) timeLeft / 1200);
                 int seconds = (timeLeft - (minutes * 1200)) / 20;
                 String countdown = (minutes > 0 ? minutes + "m" : "") + " " + (seconds > 0 ? seconds + "s" : "");
-                tooltipList.add(Text.translatable("tip.cooldown", countdown).withColor(0x03fcfc));
+                tooltipList.add(Text.translatable("tip.cooldown", countdown).withColor(color));
             }
         }
     }

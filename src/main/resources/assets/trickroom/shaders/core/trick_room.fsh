@@ -79,8 +79,6 @@ float waveField(vec2 p, float t) {
     return v / 8.45;
 }
 
-// The original also added a ripple around the mouse, with the mouse button never held:
-// it added nothing, and is left out.
 vec3 waterSample(vec2 uv, float t, float offset) {
     vec2 p = uv;
 
@@ -180,5 +178,10 @@ void main() {
     float v11 = mix(v8, v10, v4);
     float v12 = v11;
     if (v12 < 0.0) discard;
+#ifdef EXALTED
+
+    fragColor = vec4(v6.brr, v12);
+#else
     fragColor = vec4((v6).xyz, v12);
+#endif
 }

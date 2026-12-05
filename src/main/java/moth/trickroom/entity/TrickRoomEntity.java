@@ -38,6 +38,7 @@ public class TrickRoomEntity extends Entity {
     private static final String MAX_Y_KEY = "MaxY";
     private static final String MAX_Z_KEY = "MaxZ";
     private static final String FADE_TICKS_KEY = "FadeTicks";
+    private static final String EXALTED_KEY = "Exalted";
 
     public List<String> unaffected = List.of();
 
@@ -48,6 +49,8 @@ public class TrickRoomEntity extends Entity {
     private static final TrackedData<Integer> MAX_Y = DataTracker.registerData(TrickRoomEntity.class, TrackedDataHandlerRegistry.INTEGER);
     private static final TrackedData<Integer> MAX_Z = DataTracker.registerData(TrickRoomEntity.class, TrackedDataHandlerRegistry.INTEGER);
     private static final TrackedData<Integer> FADE_TICKS = DataTracker.registerData(TrickRoomEntity.class, TrackedDataHandlerRegistry.INTEGER);
+
+    private static final TrackedData<Boolean> EXALTED = DataTracker.registerData(TrickRoomEntity.class, TrackedDataHandlerRegistry.BOOLEAN);
 
     private final Set<UUID> reversedEntities = new HashSet<>();
 
@@ -72,6 +75,7 @@ public class TrickRoomEntity extends Entity {
         builder.add(MAX_Y, 0);
         builder.add(MAX_Z, 0);
         builder.add(FADE_TICKS, 0);
+        builder.add(EXALTED, false);
     }
     @Override
     public void tick() {
@@ -101,6 +105,14 @@ public class TrickRoomEntity extends Entity {
     public void remove(RemovalReason reason) {
         TrickRoomMod.trickRoomEntities.remove(this);
         super.remove(reason);
+    }
+
+    public boolean isExalted() {
+        return this.dataTracker.get(EXALTED);
+    }
+
+    public void setExalted(boolean exalted) {
+        this.dataTracker.set(EXALTED, exalted);
     }
 
     public void setRoomBounds(Box bounds) {
@@ -205,6 +217,7 @@ public class TrickRoomEntity extends Entity {
             );
         }
         this.dataTracker.set(FADE_TICKS, view.getInt(FADE_TICKS_KEY, this.dataTracker.get(FADE_TICKS)));
+        setExalted(view.getBoolean(EXALTED_KEY, false));
     }
 
     @Override
@@ -216,6 +229,7 @@ public class TrickRoomEntity extends Entity {
         view.putInt(MAX_Y_KEY, this.dataTracker.get(MAX_Y));
         view.putInt(MAX_Z_KEY, this.dataTracker.get(MAX_Z));
         view.putInt(FADE_TICKS_KEY, this.dataTracker.get(FADE_TICKS));
+        view.putBoolean(EXALTED_KEY, isExalted());
     }
 
     private void reverseEffectsForNewEntrants(ServerWorld world) {
@@ -229,7 +243,7 @@ public class TrickRoomEntity extends Entity {
             ModStatusEffects.runWithoutRoomReversal(() -> {
                 entity.clearStatusEffects();
                 for (StatusEffectInstance effect : effects) {
-                    entity.addStatusEffect(ModStatusEffects.reverse(effect));
+                    entity.addStatusEffect(isExalted() ? ModStatusEffects.shift(effect) : ModStatusEffects.reverse(effect));
                 }
             });
         }

@@ -7,7 +7,7 @@ import net.minecraft.sound.SoundEvent;
 
 public final class ModSounds {
     public static final SoundEvent TRICK_ROOM_SPAWN = register("trick_room");
-
+    public static final SoundEvent EXALTED_TRICK_ROOM_SPAWN = register("exalted_trick_room");
     private ModSounds() {
     }
 
