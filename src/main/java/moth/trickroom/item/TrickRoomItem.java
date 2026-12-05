@@ -196,6 +196,9 @@ public class TrickRoomItem extends Item {
             serverWorld.playSound(null, room.getBlockPos(), ModSounds.TRICK_ROOM_SPAWN, SoundCategory.PLAYERS, 7.0F, 1.0F);
             TrickRoomFlashPacket.sendToNearby(serverWorld, player);
             room.unaffected = stack.get(DataComponentTypeInit.UNAFFECTED_PLAYERS);
+//            if (player.getActiveItem().isOf(ModItems.CRACKED_TRICK_ROOM)) {
+//                room.getDataTracker().set(room.FADE_TICKS, 6000);
+//            }
         }
 
         if (!player.getAbilities().creativeMode) {

@@ -47,7 +47,7 @@ public class TrickRoomEntity extends Entity {
     private static final TrackedData<Integer> MAX_X = DataTracker.registerData(TrickRoomEntity.class, TrackedDataHandlerRegistry.INTEGER);
     private static final TrackedData<Integer> MAX_Y = DataTracker.registerData(TrickRoomEntity.class, TrackedDataHandlerRegistry.INTEGER);
     private static final TrackedData<Integer> MAX_Z = DataTracker.registerData(TrickRoomEntity.class, TrackedDataHandlerRegistry.INTEGER);
-    private static final TrackedData<Integer> FADE_TICKS = DataTracker.registerData(TrickRoomEntity.class, TrackedDataHandlerRegistry.INTEGER);
+    public static final TrackedData<Integer> FADE_TICKS = DataTracker.registerData(TrickRoomEntity.class, TrackedDataHandlerRegistry.INTEGER);
 
     private final Set<UUID> reversedEntities = new HashSet<>();
 
