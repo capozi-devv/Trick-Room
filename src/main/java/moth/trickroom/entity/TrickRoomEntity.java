@@ -25,6 +25,8 @@ import net.minecraft.util.math.Box;
 import net.minecraft.util.math.MathHelper;
 import net.minecraft.util.math.Vec3d;
 import net.minecraft.world.World;
+import net.minecraft.sound.SoundCategory;
+import net.minecraft.sound.SoundEvents;
 
 import java.util.*;
 
@@ -50,7 +52,11 @@ public class TrickRoomEntity extends Entity {
     private static final TrackedData<Integer> MAX_Z = DataTracker.registerData(TrickRoomEntity.class, TrackedDataHandlerRegistry.INTEGER);
     private static final TrackedData<Integer> FADE_TICKS = DataTracker.registerData(TrickRoomEntity.class, TrackedDataHandlerRegistry.INTEGER);
 
+<<<<<<< Updated upstream
     private static final TrackedData<Boolean> EXALTED = DataTracker.registerData(TrickRoomEntity.class, TrackedDataHandlerRegistry.BOOLEAN);
+=======
+    public static final TrackedData<Boolean> EXALTED = DataTracker.registerData(TrickRoomEntity.class, TrackedDataHandlerRegistry.BOOLEAN);
+>>>>>>> Stashed changes
 
     private final Set<UUID> reversedEntities = new HashSet<>();
 
@@ -88,6 +94,12 @@ public class TrickRoomEntity extends Entity {
         }
         if (this.getEntityWorld() instanceof ServerWorld serverWorld) {
             reverseEffectsForNewEntrants(serverWorld);
+        }
+        if (dataTracker.get(EXALTED)) {
+
+            if (this.age >= 12000) {
+                beginFadeOut();
+            }
         }
     }
 
@@ -146,6 +158,7 @@ public class TrickRoomEntity extends Entity {
     public void beginFadeOut() {
         if (!isFadingOut()) {
             this.dataTracker.set(FADE_TICKS, FADE_OUT_TICKS);
+            this.getEntityWorld().playSound(null, this.getBlockPos(), SoundEvents.BLOCK_RESPAWN_ANCHOR_DEPLETE.value(), SoundCategory.PLAYERS, 7.0F, 1.0F);
         }
     }
 
@@ -241,6 +254,7 @@ public class TrickRoomEntity extends Entity {
         for (LivingEntity entity : entities) {
             StatusEffectInstance[] effects = entity.getStatusEffects().toArray(StatusEffectInstance[]::new);
             ModStatusEffects.runWithoutRoomReversal(() -> {
+                entity.clearStatusEffects();
                 entity.clearStatusEffects();
                 for (StatusEffectInstance effect : effects) {
                     entity.addStatusEffect(isExalted() ? ModStatusEffects.shift(effect) : ModStatusEffects.reverse(effect));

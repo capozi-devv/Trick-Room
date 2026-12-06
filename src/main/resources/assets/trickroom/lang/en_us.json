@@ -11,5 +11,6 @@
   "subtitle.trickroom.exalted_trick_room": "Exalted Trick Room Conjures",
   "tooltip.trickroom.trick_room": "Trick Room Ability: ",
   "tooltip.trickroom.trick_room_multiplier": "Trick Room Size: ",
-  "tip.cooldown": "On Cooldown: %s"
+  "tip.cooldown": "On Cooldown: %s",
+  "tip.timer": "§4Till Collapse: %s"
 }

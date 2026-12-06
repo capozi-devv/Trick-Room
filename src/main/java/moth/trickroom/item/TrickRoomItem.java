@@ -25,6 +25,8 @@ import net.minecraft.util.ActionResult;
 import net.minecraft.util.Formatting;
 import net.minecraft.util.Hand;
 import net.minecraft.world.World;
+import org.jspecify.annotations.Nullable;
+import net.minecraft.entity.EquipmentSlot;
 
 import java.text.DecimalFormat;
 import java.util.List;
@@ -228,7 +230,6 @@ public class TrickRoomItem extends Item {
                     if (isTemporary(stack)) {
                         stack.decrement(1);
                     }
-                    serverWorld.playSound(null, room.getBlockPos(), SoundEvents.BLOCK_RESPAWN_ANCHOR_DEPLETE.value(), SoundCategory.PLAYERS, 7.0F, 1.0F);
                     clearBoundRoom(stack);
                     return true;
                 }
@@ -237,6 +238,26 @@ public class TrickRoomItem extends Item {
 
         clearBoundRoom(stack);
         return false;
+    }
+    @Override
+    public void inventoryTick(ItemStack stack, ServerWorld world, Entity entity, @Nullable EquipmentSlot slot) {
+        TrickRoomEntity room = findBoundRoom(world, stack);
+        if (room != null) {
+            int timeLeft = 12000 - room.age;
+            if (timeLeft > 0) {
+            int minutes = (int) Math.floor((double) timeLeft / 1200);
+            int seconds = (timeLeft - (minutes * 1200)) / 20;
+            String countdown = (minutes > 0 ? minutes + "m" : "") + " " + (seconds > 0 ? seconds + "s" : "");
+            if (room.getDataTracker().get(room.EXALTED)) {
+                if (entity instanceof PlayerEntity player) {
+                    player.sendMessage(Text.translatable("tip.timer", "§4" + countdown), true);
+                }
+            }
+
+            }
+
+        }
+
     }
 
     private static TrickRoomEntity findBoundRoom(ServerWorld world, ItemStack stack) {

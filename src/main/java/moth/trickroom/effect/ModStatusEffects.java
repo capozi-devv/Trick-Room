@@ -1,6 +1,7 @@
 package moth.trickroom.effect;
 
 import moth.trickroom.TrickRoomMod;
+import moth.trickroom.compat.WaywardCompat;
 import net.minecraft.entity.effect.StatusEffect;
 import net.minecraft.entity.effect.StatusEffectCategory;
 import net.minecraft.entity.effect.StatusEffectInstance;
@@ -68,6 +69,10 @@ public final class ModStatusEffects {
 
     public static StatusEffectInstance reverse(StatusEffectInstance effect) {
         RegistryEntry<StatusEffect> type = effect.getEffectType();
+        RegistryEntry<StatusEffect> wayward = WaywardCompat.opposite(type);
+        if (wayward != null) {
+            return copyWithType(effect, wayward);
+        }
         if (type.value().getCategory() == StatusEffectCategory.NEUTRAL && !type.equals(StatusEffects.GLOWING)) {
             return effect;
         }
@@ -82,6 +87,49 @@ public final class ModStatusEffects {
         }
 
         return effect;
+    }
+    
+    private static final List<RegistryEntry<StatusEffect>> SINGLE_LEVEL_EFFECTS = List.of(
+            StatusEffects.NIGHT_VISION, StatusEffects.BLINDNESS,
+            StatusEffects.INVISIBILITY, StatusEffects.GLOWING,
+            StatusEffects.FIRE_RESISTANCE, StatusEffects.NAUSEA,
+            StatusEffects.SLOW_FALLING, StatusEffects.DARKNESS
+    );
+
+    public static StatusEffectInstance shift(StatusEffectInstance effect) {
+        RegistryEntry<StatusEffect> type = effect.getEffectType();
+        RegistryEntry<StatusEffect> opposite = exaltedOpposite(type);
+        if (opposite == null) {
+            return effect;
+        }
+        int amplifier = effect.getAmplifier(); // 0 is level I
+        if (SINGLE_LEVEL_EFFECTS.contains(type) || amplifier >= 2) {
+            return copyWithType(effect, opposite);
+        }
+        if (amplifier == 0) {
+            return copy(effect, type, 1);
+        }
+        return copy(effect, opposite, 0);
+    }
+
+    private static RegistryEntry<StatusEffect> exaltedOpposite(RegistryEntry<StatusEffect> type) {
+        RegistryEntry<StatusEffect> wayward = WaywardCompat.opposite(type);
+        if (wayward != null) {
+            return wayward;
+        }
+        // This pair only exists in exalted rooms.
+        if (type.equals(StatusEffects.SLOW_FALLING)) {
+            return StatusEffects.LEVITATION;
+        }
+        if (type.equals(StatusEffects.LEVITATION)) {
+            return StatusEffects.SLOW_FALLING;
+        }
+        int positive = POSITIVE_EFFECTS.indexOf(type);
+        if (positive >= 0) {
+            return NEGATIVE_EFFECTS.get(positive);
+        }
+        int negative = NEGATIVE_EFFECTS.indexOf(type);
+        return negative >= 0 ? POSITIVE_EFFECTS.get(negative) : null;
     }
 
 
