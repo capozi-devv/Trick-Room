@@ -39,6 +39,10 @@ public final class TrickRoomMod implements ModInitializer {
         ModStatusEffects.register();
         ModEntityTypes.register();
         DataComponentTypeInit.init();
+<<<<<<< Updated upstream
+=======
+        moth.trickroom.compat.SpiritumCompat.register();
+>>>>>>> Stashed changes
         moth.trickroom.ability.Crunch.register();
         PayloadTypeRegistry.playC2S().register(TrickRoomModePacket.ID, TrickRoomModePacket.CODEC);
         PayloadTypeRegistry.playS2C().register(TrickRoomFlashPacket.ID, TrickRoomFlashPacket.CODEC);

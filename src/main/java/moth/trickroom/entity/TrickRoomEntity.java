@@ -3,6 +3,8 @@ package moth.trickroom.entity;
 import moth.trickroom.TrickRoomMod;
 import moth.trickroom.effect.ModStatusEffects;
 import moth.trickroom.network.TrickRoomFlashPacket;
+import moth.trickroom.compat.SpiritumCompat;
+import moth.trickroom.util.RoomPersistence;
 import net.minecraft.component.DataComponentTypes;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityType;
@@ -53,12 +55,21 @@ public class TrickRoomEntity extends Entity {
     private static final TrackedData<Integer> FADE_TICKS = DataTracker.registerData(TrickRoomEntity.class, TrackedDataHandlerRegistry.INTEGER);
 
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
     private static final TrackedData<Boolean> EXALTED = DataTracker.registerData(TrickRoomEntity.class, TrackedDataHandlerRegistry.BOOLEAN);
 =======
     public static final TrackedData<Boolean> EXALTED = DataTracker.registerData(TrickRoomEntity.class, TrackedDataHandlerRegistry.BOOLEAN);
 >>>>>>> Stashed changes
 
+=======
+    public static final TrackedData<Boolean> EXALTED = DataTracker.registerData(TrickRoomEntity.class, TrackedDataHandlerRegistry.BOOLEAN);
+
+    public final Set<UUID> spiritOwners = new HashSet<>();
+>>>>>>> Stashed changes
     private final Set<UUID> reversedEntities = new HashSet<>();
+    private long openedAt = -1L;
+    private Box crunchOriginal;
+    private long crunchEnd;
 
     public TrickRoomEntity(EntityType<? extends TrickRoomEntity> type, World world) {
         super(type, world);
@@ -94,6 +105,18 @@ public class TrickRoomEntity extends Entity {
         }
         if (this.getEntityWorld() instanceof ServerWorld serverWorld) {
             reverseEffectsForNewEntrants(serverWorld);
+            if (isExalted()) {
+                SpiritumCompat.tick(this, serverWorld);
+            }
+            if (openedAt < 0L) {
+                openedAt = serverWorld.getTime();
+            }
+            if (isExalted() && serverWorld.getTime() - openedAt >= 12000L) {
+                beginFadeOut();
+            }
+            if (crunchOriginal != null && serverWorld.getTime() >= crunchEnd) {
+                restoreCrunch();
+            }
         }
         if (dataTracker.get(EXALTED)) {
 
@@ -116,6 +139,7 @@ public class TrickRoomEntity extends Entity {
     @Override
     public void remove(RemovalReason reason) {
         TrickRoomMod.trickRoomEntities.remove(this);
+        SpiritumCompat.onRoomRemoved(this);
         super.remove(reason);
     }
 
@@ -123,6 +147,26 @@ public class TrickRoomEntity extends Entity {
         return this.dataTracker.get(EXALTED);
     }
 
+<<<<<<< Updated upstream
+=======
+    public boolean isCrunched() {
+        return crunchOriginal != null;
+    }
+
+    public void startCrunch(Box original, long endTime) {
+        crunchOriginal = original;
+        crunchEnd = endTime;
+    }
+
+    public void restoreCrunch() {
+        if (crunchOriginal != null) {
+            Box original = crunchOriginal;
+            crunchOriginal = null;
+            setRoomBounds(original);
+        }
+    }
+
+>>>>>>> Stashed changes
     public void setExalted(boolean exalted) {
         this.dataTracker.set(EXALTED, exalted);
     }
@@ -231,6 +275,14 @@ public class TrickRoomEntity extends Entity {
         }
         this.dataTracker.set(FADE_TICKS, view.getInt(FADE_TICKS_KEY, this.dataTracker.get(FADE_TICKS)));
         setExalted(view.getBoolean(EXALTED_KEY, false));
+<<<<<<< Updated upstream
+=======
+        openedAt = view.getLong("OpenedAt", -1L);
+        crunchEnd = view.getLong("CrunchEnd", 0L);
+        crunchOriginal = RoomPersistence.boxFromString(view.getString("CrunchOriginal", ""));
+        RoomPersistence.uuidsFromString(reversedEntities, view.getString("Reversed", ""));
+        SpiritumCompat.loadOwners(spiritOwners, view.getString("SpiritOwners", ""));
+>>>>>>> Stashed changes
     }
 
     @Override
@@ -243,6 +295,14 @@ public class TrickRoomEntity extends Entity {
         view.putInt(MAX_Z_KEY, this.dataTracker.get(MAX_Z));
         view.putInt(FADE_TICKS_KEY, this.dataTracker.get(FADE_TICKS));
         view.putBoolean(EXALTED_KEY, isExalted());
+<<<<<<< Updated upstream
+=======
+        view.putLong("OpenedAt", openedAt);
+        view.putLong("CrunchEnd", crunchEnd);
+        view.putString("CrunchOriginal", crunchOriginal == null ? "" : RoomPersistence.boxToString(crunchOriginal));
+        view.putString("Reversed", RoomPersistence.uuidsToString(reversedEntities));
+        view.putString("SpiritOwners", SpiritumCompat.saveOwners(spiritOwners));
+>>>>>>> Stashed changes
     }
 
     private void reverseEffectsForNewEntrants(ServerWorld world) {

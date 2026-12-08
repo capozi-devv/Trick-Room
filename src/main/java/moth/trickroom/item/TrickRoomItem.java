@@ -205,6 +205,10 @@ public class TrickRoomItem extends Item {
             room.unaffected = stack.get(DataComponentTypeInit.UNAFFECTED_PLAYERS);
             if (exalted) {
                 EchoOfTheRetrosonusItem.grant(player, room.getUuid());
+<<<<<<< Updated upstream
+=======
+                moth.trickroom.compat.SpiritumCompat.onRoomOpened(room, stack);
+>>>>>>> Stashed changes
             }
         }
 
