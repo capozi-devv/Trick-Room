@@ -1,6 +1,10 @@
 {
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
   "death.attack.trickroom.crunch": "%1$s wasn't fast enough",
+=======
+  "death.attack.trickroom.crunch": "%1$s failed to resonate in time",
+>>>>>>> Stashed changes
 =======
   "death.attack.trickroom.crunch": "%1$s failed to resonate in time",
 >>>>>>> Stashed changes

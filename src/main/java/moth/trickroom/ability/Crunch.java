@@ -2,7 +2,11 @@ package moth.trickroom.ability;
 
 import moth.trickroom.TrickRoomMod;
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
 import moth.trickroom.entity.TrickRoomCollision;
+=======
+import moth.trickroom.compat.SpiritumCompat;
+>>>>>>> Stashed changes
 =======
 import moth.trickroom.compat.SpiritumCompat;
 >>>>>>> Stashed changes
@@ -14,6 +18,11 @@ import net.minecraft.entity.damage.DamageType;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.network.packet.s2c.play.EntityVelocityUpdateS2CPacket;
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
+=======
+import net.minecraft.network.packet.s2c.play.TitleFadeS2CPacket;
+import net.minecraft.network.packet.s2c.play.TitleS2CPacket;
+>>>>>>> Stashed changes
 =======
 import net.minecraft.network.packet.s2c.play.TitleFadeS2CPacket;
 import net.minecraft.network.packet.s2c.play.TitleS2CPacket;
@@ -32,6 +41,7 @@ import net.minecraft.util.math.Vec3d;
 
 import java.util.ArrayList;
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
 import java.util.HashMap;
 import java.util.Iterator;
 import java.util.List;
@@ -41,15 +51,24 @@ import java.util.UUID;
 import java.util.Iterator;
 import java.util.List;
 >>>>>>> Stashed changes
+=======
+import java.util.Iterator;
+import java.util.List;
+>>>>>>> Stashed changes
 
 public final class Crunch {
     private static final int SHRINK_FACTOR = 5;
     private static final int COUNTDOWN_TICKS = 5 * 20;
+<<<<<<< Updated upstream
     private static final int SHRUNK_TICKS = 30 * 20;
 <<<<<<< Updated upstream
     private static final int COOLDOWN_TICKS = 5 * 60 * 20;
 =======
     public static final int COOLDOWN_TICKS = 5 * 60 * 20;
+>>>>>>> Stashed changes
+=======
+    public static final int SHRUNK_TICKS = 30 * 20;
+    public static final int COOLDOWN_TICKS = 60 * 20;
 >>>>>>> Stashed changes
     private static final int MAX_FLIGHT_TICKS = 3 * 20;
     private static final double MAX_FLIGHT_SPEED = 1.6D;
@@ -60,9 +79,12 @@ public final class Crunch {
     private static final List<Pending> PENDING = new ArrayList<>();
 
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
 
     private static final Map<UUID, Long> READY_AT = new HashMap<>();
 
+=======
+>>>>>>> Stashed changes
 =======
 >>>>>>> Stashed changes
     private Crunch() {
@@ -70,6 +92,7 @@ public final class Crunch {
 
     public static void register() {
         ServerTickEvents.END_SERVER_TICK.register(Crunch::tick);
+<<<<<<< Updated upstream
 <<<<<<< Updated upstream
         ServerLifecycleEvents.SERVER_STARTED.register(server -> {
             PENDING.clear();
@@ -102,6 +125,8 @@ public final class Crunch {
             READY_AT.put(user.getUuid(), now + COOLDOWN_TICKS);
         }
 =======
+=======
+>>>>>>> Stashed changes
         ServerLifecycleEvents.SERVER_STARTED.register(server -> PENDING.clear());
     }
 
@@ -110,6 +135,9 @@ public final class Crunch {
             return false;
         }
         Box old = room.getRoomBounds();
+<<<<<<< Updated upstream
+>>>>>>> Stashed changes
+=======
 >>>>>>> Stashed changes
 
         List<ServerPlayerEntity> targets = new ArrayList<>();
@@ -120,7 +148,10 @@ public final class Crunch {
         }
 
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
 
+=======
+>>>>>>> Stashed changes
 =======
 >>>>>>> Stashed changes
         double centerX = (old.minX + old.maxX) / 2.0D;
@@ -128,6 +159,10 @@ public final class Crunch {
         double halfWidth = old.getLengthX() / SHRINK_FACTOR / 2.0D;
         double height = old.getLengthY() / SHRINK_FACTOR;
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
+=======
+        room.startCrunch(old, world.getTime() + SHRUNK_TICKS);
+>>>>>>> Stashed changes
 =======
         room.startCrunch(old, world.getTime() + SHRUNK_TICKS);
 >>>>>>> Stashed changes
@@ -137,7 +172,11 @@ public final class Crunch {
 
         world.playSound(null, room.getBlockPos(), SoundEvents.BLOCK_RESPAWN_ANCHOR_DEPLETE.value(), SoundCategory.PLAYERS, 7.0F, 0.5F);
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
         PENDING.add(new Pending(world, room, old, caster, new Vec3d(centerX + 0.5D, old.minY + 1.0D, centerZ + 0.5D), targets));
+=======
+        PENDING.add(new Pending(world, room, caster, new Vec3d(centerX + 0.5D, old.minY + 1.0D, centerZ + 0.5D), targets));
+>>>>>>> Stashed changes
 =======
         PENDING.add(new Pending(world, room, caster, new Vec3d(centerX + 0.5D, old.minY + 1.0D, centerZ + 0.5D), targets));
 >>>>>>> Stashed changes
@@ -149,7 +188,10 @@ public final class Crunch {
         while (iterator.hasNext()) {
             Pending crunch = iterator.next();
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
 
+=======
+>>>>>>> Stashed changes
 =======
 >>>>>>> Stashed changes
             if (crunch.room.isRemoved() || crunch.room.isFadingOut()) {
@@ -164,11 +206,14 @@ public final class Crunch {
             int ticksLeft = COUNTDOWN_TICKS - crunch.age;
             if (ticksLeft > 0 && (ticksLeft % 20 == 0 || crunch.age == 1)) {
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
                 Text warning = Text.literal("CRUNCH! Reach the room: " + (ticksLeft + 19) / 20)
                         .formatted(Formatting.RED, Formatting.BOLD);
                 for (ServerPlayerEntity player : crunch.targets) {
                     player.sendMessage(warning, true);
 =======
+=======
+>>>>>>> Stashed changes
                 Text warning = Text.literal("CRUNCH " + (ticksLeft + 19) / 20)
                         .formatted(Formatting.RED, Formatting.BOLD);
                 List<ServerPlayerEntity> viewers = new ArrayList<>(crunch.targets);
@@ -176,6 +221,9 @@ public final class Crunch {
                 for (ServerPlayerEntity player : viewers) {
                     player.networkHandler.sendPacket(new TitleFadeS2CPacket(0, 25, 5));
                     player.networkHandler.sendPacket(new TitleS2CPacket(warning));
+<<<<<<< Updated upstream
+>>>>>>> Stashed changes
+=======
 >>>>>>> Stashed changes
                 }
             }
@@ -184,7 +232,11 @@ public final class Crunch {
             }
             if (crunch.age >= SHRUNK_TICKS) {
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
                 crunch.room.setRoomBounds(crunch.originalBounds);
+=======
+                crunch.room.restoreCrunch();
+>>>>>>> Stashed changes
 =======
                 crunch.room.restoreCrunch();
 >>>>>>> Stashed changes
@@ -195,7 +247,10 @@ public final class Crunch {
     }
 
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
 
+=======
+>>>>>>> Stashed changes
 =======
 >>>>>>> Stashed changes
     private static void propel(Pending crunch) {
@@ -212,7 +267,10 @@ public final class Crunch {
         Vec3d velocity = Vec3d.ZERO;
         if (!arrived) {
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
 
+=======
+>>>>>>> Stashed changes
 =======
 >>>>>>> Stashed changes
             double height = crunch.destination.y + (distance > 6.0D ? 4.0D : 0.0D);
@@ -228,6 +286,7 @@ public final class Crunch {
 
     private static void punish(Pending crunch) {
         DamageSource source = new DamageSource(
+<<<<<<< Updated upstream
                 crunch.world.getRegistryManager().getOrThrow(RegistryKeys.DAMAGE_TYPE).getOrThrow(DAMAGE_TYPE));
         for (ServerPlayerEntity player : crunch.targets) {
 <<<<<<< Updated upstream
@@ -248,6 +307,30 @@ public final class Crunch {
                     SpiritumCompat.onCrunchDeath(crunch.room, player);
                 }
 >>>>>>> Stashed changes
+=======
+                crunch.world.getRegistryManager()
+                        .getOrThrow(RegistryKeys.DAMAGE_TYPE)
+                        .getOrThrow(DAMAGE_TYPE));
+
+        for (ServerPlayerEntity player : crunch.targets) {
+            if (player.isRemoved()
+                    || !player.isAlive()
+                    || player.getEntityWorld() != crunch.world
+                    || crunch.room.contains(player)) {
+                continue;
+            }
+
+            player.requestTeleport(
+                    crunch.destination.x,
+                    crunch.destination.y,
+                    crunch.destination.z
+            );
+
+            player.damage(crunch.world, source, DAMAGE);
+
+            if (!player.isAlive()) {
+                SpiritumCompat.onCrunchDeath(crunch.room, player);
+>>>>>>> Stashed changes
             }
         }
     }
@@ -256,7 +339,10 @@ public final class Crunch {
         private final ServerWorld world;
         private final TrickRoomEntity room;
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
         private final Box originalBounds;
+=======
+>>>>>>> Stashed changes
 =======
 >>>>>>> Stashed changes
         private final ServerPlayerEntity caster;
@@ -266,16 +352,22 @@ public final class Crunch {
         private int age;
 
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
         private Pending(ServerWorld world, TrickRoomEntity room, Box originalBounds, ServerPlayerEntity caster,
                         Vec3d destination, List<ServerPlayerEntity> targets) {
             this.world = world;
             this.room = room;
             this.originalBounds = originalBounds;
 =======
+=======
+>>>>>>> Stashed changes
         private Pending(ServerWorld world, TrickRoomEntity room, ServerPlayerEntity caster,
                         Vec3d destination, List<ServerPlayerEntity> targets) {
             this.world = world;
             this.room = room;
+<<<<<<< Updated upstream
+>>>>>>> Stashed changes
+=======
 >>>>>>> Stashed changes
             this.caster = caster;
             this.destination = destination;

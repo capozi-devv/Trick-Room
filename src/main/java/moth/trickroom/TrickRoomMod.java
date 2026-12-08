@@ -40,6 +40,10 @@ public final class TrickRoomMod implements ModInitializer {
         ModEntityTypes.register();
         DataComponentTypeInit.init();
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
+=======
+        moth.trickroom.compat.SpiritumCompat.register();
+>>>>>>> Stashed changes
 =======
         moth.trickroom.compat.SpiritumCompat.register();
 >>>>>>> Stashed changes

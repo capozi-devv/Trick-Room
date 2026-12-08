@@ -255,8 +255,14 @@ public final class SpiritumCompat {
                 } else if (ours) {
                     applied.add(player.getUuid());
                 }
+<<<<<<< Updated upstream
             } else if (applied.remove(player.getUuid()) && ours) {
                 player.removeStatusEffect(StatusEffects.GLOWING);
+=======
+            } else if (ours) {
+                player.removeStatusEffect(StatusEffects.GLOWING);
+                applied.remove(player.getUuid());
+>>>>>>> Stashed changes
             }
         }
         if (applied.isEmpty() && room.spiritOwners.isEmpty()) {

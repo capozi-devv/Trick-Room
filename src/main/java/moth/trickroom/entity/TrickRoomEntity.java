@@ -56,11 +56,17 @@ public class TrickRoomEntity extends Entity {
 
 <<<<<<< Updated upstream
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
     private static final TrackedData<Boolean> EXALTED = DataTracker.registerData(TrickRoomEntity.class, TrackedDataHandlerRegistry.BOOLEAN);
 =======
     public static final TrackedData<Boolean> EXALTED = DataTracker.registerData(TrickRoomEntity.class, TrackedDataHandlerRegistry.BOOLEAN);
 >>>>>>> Stashed changes
 
+=======
+    public static final TrackedData<Boolean> EXALTED = DataTracker.registerData(TrickRoomEntity.class, TrackedDataHandlerRegistry.BOOLEAN);
+
+    public final Set<UUID> spiritOwners = new HashSet<>();
+>>>>>>> Stashed changes
 =======
     public static final TrackedData<Boolean> EXALTED = DataTracker.registerData(TrickRoomEntity.class, TrackedDataHandlerRegistry.BOOLEAN);
 
@@ -117,12 +123,15 @@ public class TrickRoomEntity extends Entity {
             if (crunchOriginal != null && serverWorld.getTime() >= crunchEnd) {
                 restoreCrunch();
             }
+<<<<<<< Updated upstream
         }
         if (dataTracker.get(EXALTED)) {
 
             if (this.age >= 12000) {
                 beginFadeOut();
             }
+=======
+>>>>>>> Stashed changes
         }
     }
 
@@ -148,7 +157,10 @@ public class TrickRoomEntity extends Entity {
     }
 
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
 =======
+=======
+>>>>>>> Stashed changes
     public boolean isCrunched() {
         return crunchOriginal != null;
     }
@@ -166,6 +178,9 @@ public class TrickRoomEntity extends Entity {
         }
     }
 
+<<<<<<< Updated upstream
+>>>>>>> Stashed changes
+=======
 >>>>>>> Stashed changes
     public void setExalted(boolean exalted) {
         this.dataTracker.set(EXALTED, exalted);
@@ -218,8 +233,20 @@ public class TrickRoomEntity extends Entity {
         return MathHelper.clamp((fadeTicks - tickDelta) / (float) FADE_OUT_TICKS, 0.0F, 1.0F);
     }
 
+     public Box getEffectBounds() {
+        return crunchOriginal != null ? crunchOriginal : getRoomBounds();
+    }
+
     public boolean contains(Entity entity) {
+        return hasRoomBounds() && getEffectBounds().intersects(entity.getBoundingBox());
+    }
+
+    public boolean insideBarrier(Entity entity) {
         return hasRoomBounds() && getRoomBounds().intersects(entity.getBoundingBox());
+    }
+
+    public int ticksLeft(long now) {
+        return openedAt < 0 ? 12000 : (int) Math.max(0, 12000 - (now - openedAt));
     }
 
     @Override
@@ -276,12 +303,18 @@ public class TrickRoomEntity extends Entity {
         this.dataTracker.set(FADE_TICKS, view.getInt(FADE_TICKS_KEY, this.dataTracker.get(FADE_TICKS)));
         setExalted(view.getBoolean(EXALTED_KEY, false));
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
 =======
+=======
+>>>>>>> Stashed changes
         openedAt = view.getLong("OpenedAt", -1L);
         crunchEnd = view.getLong("CrunchEnd", 0L);
         crunchOriginal = RoomPersistence.boxFromString(view.getString("CrunchOriginal", ""));
         RoomPersistence.uuidsFromString(reversedEntities, view.getString("Reversed", ""));
         SpiritumCompat.loadOwners(spiritOwners, view.getString("SpiritOwners", ""));
+<<<<<<< Updated upstream
+>>>>>>> Stashed changes
+=======
 >>>>>>> Stashed changes
     }
 
@@ -296,19 +329,25 @@ public class TrickRoomEntity extends Entity {
         view.putInt(FADE_TICKS_KEY, this.dataTracker.get(FADE_TICKS));
         view.putBoolean(EXALTED_KEY, isExalted());
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
 =======
+=======
+>>>>>>> Stashed changes
         view.putLong("OpenedAt", openedAt);
         view.putLong("CrunchEnd", crunchEnd);
         view.putString("CrunchOriginal", crunchOriginal == null ? "" : RoomPersistence.boxToString(crunchOriginal));
         view.putString("Reversed", RoomPersistence.uuidsToString(reversedEntities));
         view.putString("SpiritOwners", SpiritumCompat.saveOwners(spiritOwners));
+<<<<<<< Updated upstream
+>>>>>>> Stashed changes
+=======
 >>>>>>> Stashed changes
     }
 
     private void reverseEffectsForNewEntrants(ServerWorld world) {
         Collection<LivingEntity> entities = world.getEntitiesByClass(
                 LivingEntity.class,
-                getRoomBounds(),
+                getEffectBounds(),
                 entity -> entity.isAlive() && reversedEntities.add(entity.getUuid())
         );
         for (LivingEntity entity : entities) {

@@ -1,7 +1,10 @@
 package moth.trickroom.item;
 
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
 =======
+=======
+>>>>>>> Stashed changes
 import moth.trickroom.compat.SpiritumCompat;
 import net.minecraft.component.type.TooltipDisplayComponent;
 import net.minecraft.entity.player.PlayerEntity;
@@ -18,13 +21,19 @@ import net.minecraft.util.Formatting;
 import java.util.List;
 import java.util.function.Consumer;
 
+<<<<<<< Updated upstream
+>>>>>>> Stashed changes
+=======
 >>>>>>> Stashed changes
 public class ExaltedTrickRoomItem extends TrickRoomItem {
     public ExaltedTrickRoomItem(Settings settings) {
         super(settings);
     }
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
 =======
+=======
+>>>>>>> Stashed changes
 
     @Override
     public boolean onClicked(ItemStack holder, ItemStack cursor, Slot slot, ClickType click, PlayerEntity player,
@@ -79,5 +88,8 @@ public class ExaltedTrickRoomItem extends TrickRoomItem {
             tooltip.accept(Text.literal(" +" + (gems.size() - 5) + " more").formatted(Formatting.DARK_GRAY));
         }
     }
+<<<<<<< Updated upstream
+>>>>>>> Stashed changes
+=======
 >>>>>>> Stashed changes
 }

@@ -103,9 +103,18 @@ public class TrickRoomItem extends Item {
             clearBoundRoom(stack);
             return ActionResult.FAIL;
         }
-        boolean activated = activateMode(serverWorld, user, room, getAbilityMode(stack));
+        int mode = getAbilityMode(stack);
+        boolean crunch = mode == FREEZE_MODE && this instanceof ExaltedTrickRoomItem;
+        boolean activated = activateMode(serverWorld, user, room, mode);
         if (activated && !user.getAbilities().creativeMode) {
-            user.getItemCooldownManager().set(stack, Math.round(300 * getSizeMultiplier(stack)));
+            int cd = crunch ? moth.trickroom.ability.Crunch.SHRUNK_TICKS + moth.trickroom.ability.Crunch.COOLDOWN_TICKS
+                    : Math.round(300 * getSizeMultiplier(stack));
+            user.getItemCooldownManager().set(stack, cd);
+            if (crunch) {
+                NbtCompound nbt = TrickRoomNbt.getOrCreate(stack);
+                nbt.putLong("CrunchReadyAt", serverWorld.getTime() + cd);
+                TrickRoomNbt.set(stack, nbt);
+            }
         }
         return activated ? ActionResult.SUCCESS_SERVER : ActionResult.PASS;
     }
@@ -206,6 +215,10 @@ public class TrickRoomItem extends Item {
             if (exalted) {
                 EchoOfTheRetrosonusItem.grant(player, room.getUuid());
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
+=======
+                moth.trickroom.compat.SpiritumCompat.onRoomOpened(room, stack);
+>>>>>>> Stashed changes
 =======
                 moth.trickroom.compat.SpiritumCompat.onRoomOpened(room, stack);
 >>>>>>> Stashed changes
@@ -245,6 +258,7 @@ public class TrickRoomItem extends Item {
     }
     @Override
     public void inventoryTick(ItemStack stack, ServerWorld world, Entity entity, @Nullable EquipmentSlot slot) {
+<<<<<<< Updated upstream
         TrickRoomEntity room = findBoundRoom(world, stack);
         if (room != null) {
             int timeLeft = 12000 - room.age;
@@ -262,6 +276,25 @@ public class TrickRoomItem extends Item {
 
         }
 
+=======
+        NbtCompound nbt = TrickRoomNbt.get(stack);
+        if (nbt != null && entity instanceof PlayerEntity player) {
+            long left = nbt.getLong("CrunchReadyAt", 0L) - world.getTime();
+            if (left > 0 && !player.getItemCooldownManager().isCoolingDown(stack)) {
+                player.getItemCooldownManager().set(stack, (int) left);
+            }
+        }
+        TrickRoomEntity room = findBoundRoom(world, stack);
+        if (room != null && room.isExalted() && entity instanceof PlayerEntity player) {
+            int timeLeft = room.ticksLeft(world.getTime());
+            if (timeLeft > 0) {
+                int minutes = timeLeft / 1200;
+                int seconds = (timeLeft % 1200) / 20;
+                String countdown = (minutes > 0 ? minutes + "m " : "") + seconds + "s";
+                player.sendMessage(Text.translatable("tip.timer", "§4" + countdown), true);
+            }
+        }
+>>>>>>> Stashed changes
     }
 
     private static TrickRoomEntity findBoundRoom(ServerWorld world, ItemStack stack) {
