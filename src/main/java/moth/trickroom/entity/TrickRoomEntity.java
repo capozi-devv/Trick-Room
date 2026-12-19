@@ -5,10 +5,7 @@ import moth.trickroom.effect.ModStatusEffects;
 import moth.trickroom.network.TrickRoomFlashPacket;
 import moth.trickroom.compat.SpiritumCompat;
 import moth.trickroom.util.RoomPersistence;
-<<<<<<< Updated upstream
-=======
 import moth.trickroom.util.Immunity;
->>>>>>> Stashed changes
 import net.minecraft.component.DataComponentTypes;
 import net.minecraft.entity.effect.StatusEffects;
 import net.minecraft.entity.Entity;
@@ -60,32 +57,11 @@ public class TrickRoomEntity extends Entity {
     private static final TrackedData<Integer> MAX_Z = DataTracker.registerData(TrickRoomEntity.class, TrackedDataHandlerRegistry.INTEGER);
     private static final TrackedData<Integer> FADE_TICKS = DataTracker.registerData(TrickRoomEntity.class, TrackedDataHandlerRegistry.INTEGER);
 
-<<<<<<< Updated upstream
-<<<<<<< Updated upstream
-<<<<<<< Updated upstream
-<<<<<<< Updated upstream
-    private static final TrackedData<Boolean> EXALTED = DataTracker.registerData(TrickRoomEntity.class, TrackedDataHandlerRegistry.BOOLEAN);
-=======
-    public static final TrackedData<Boolean> EXALTED = DataTracker.registerData(TrickRoomEntity.class, TrackedDataHandlerRegistry.BOOLEAN);
->>>>>>> Stashed changes
-
-=======
-    public static final TrackedData<Boolean> EXALTED = DataTracker.registerData(TrickRoomEntity.class, TrackedDataHandlerRegistry.BOOLEAN);
-
-    public final Set<UUID> spiritOwners = new HashSet<>();
->>>>>>> Stashed changes
-=======
-    public static final TrackedData<Boolean> EXALTED = DataTracker.registerData(TrickRoomEntity.class, TrackedDataHandlerRegistry.BOOLEAN);
-
-    public final Set<UUID> spiritOwners = new HashSet<>();
->>>>>>> Stashed changes
-=======
     public static final TrackedData<Boolean> EXALTED = DataTracker.registerData(TrickRoomEntity.class, TrackedDataHandlerRegistry.BOOLEAN);
 
 
     public final Set<UUID> spiritOwners = new HashSet<>();
 
->>>>>>> Stashed changes
     private final Set<UUID> reversedEntities = new HashSet<>();
     private long openedAt = -1L;
     private Box crunchOriginal;
@@ -126,10 +102,6 @@ public class TrickRoomEntity extends Entity {
         if (this.getEntityWorld() instanceof ServerWorld serverWorld) {
             reverseEffectsForNewEntrants(serverWorld);
             if (isExalted()) {
-<<<<<<< Updated upstream
-                SpiritumCompat.tick(this, serverWorld);
-=======
->>>>>>> Stashed changes
             }
             if (openedAt < 0L) {
                 openedAt = serverWorld.getTime();
@@ -140,18 +112,6 @@ public class TrickRoomEntity extends Entity {
             if (crunchOriginal != null && serverWorld.getTime() >= crunchEnd) {
                 restoreCrunch();
             }
-<<<<<<< Updated upstream
-<<<<<<< Updated upstream
-        }
-        if (dataTracker.get(EXALTED)) {
-
-            if (this.age >= 12000) {
-                beginFadeOut();
-            }
-=======
->>>>>>> Stashed changes
-=======
->>>>>>> Stashed changes
         }
     }
 
@@ -168,7 +128,6 @@ public class TrickRoomEntity extends Entity {
     @Override
     public void remove(RemovalReason reason) {
         TrickRoomMod.trickRoomEntities.remove(this);
-        SpiritumCompat.onRoomRemoved(this);
         super.remove(reason);
     }
 
@@ -176,14 +135,6 @@ public class TrickRoomEntity extends Entity {
         return this.dataTracker.get(EXALTED);
     }
 
-<<<<<<< Updated upstream
-<<<<<<< Updated upstream
-<<<<<<< Updated upstream
-=======
-=======
->>>>>>> Stashed changes
-=======
->>>>>>> Stashed changes
     public boolean isCrunched() {
         return crunchOriginal != null;
     }
@@ -201,13 +152,6 @@ public class TrickRoomEntity extends Entity {
         }
     }
 
-<<<<<<< Updated upstream
-<<<<<<< Updated upstream
->>>>>>> Stashed changes
-=======
->>>>>>> Stashed changes
-=======
->>>>>>> Stashed changes
     public void setExalted(boolean exalted) {
         this.dataTracker.set(EXALTED, exalted);
     }
@@ -259,28 +203,16 @@ public class TrickRoomEntity extends Entity {
         return MathHelper.clamp((fadeTicks - tickDelta) / (float) FADE_OUT_TICKS, 0.0F, 1.0F);
     }
 
-     public Box getEffectBounds() {
+    public Box getEffectBounds() {
         return crunchOriginal != null ? crunchOriginal : getRoomBounds();
     }
 
     public boolean contains(Entity entity) {
-<<<<<<< Updated upstream
-        return hasRoomBounds() && getEffectBounds().intersects(entity.getBoundingBox());
-    }
-
-    public boolean insideBarrier(Entity entity) {
-        return hasRoomBounds() && getRoomBounds().intersects(entity.getBoundingBox());
-=======
         return hasRoomBounds() && getEffectBounds().intersects(entity.getBoundingBox()) && !Immunity.isImmune(entity);
     }
 
     public boolean insideBarrier(Entity entity) {
         return hasRoomBounds() && getRoomBounds().intersects(entity.getBoundingBox()) && !Immunity.isImmune(entity);
-    }
-
-    public int ticksLeft(long now) {
-        return openedAt < 0 ? 12000 : (int) Math.max(0, 12000 - (now - openedAt));
->>>>>>> Stashed changes
     }
 
     public int ticksLeft(long now) {
@@ -340,26 +272,11 @@ public class TrickRoomEntity extends Entity {
         }
         this.dataTracker.set(FADE_TICKS, view.getInt(FADE_TICKS_KEY, this.dataTracker.get(FADE_TICKS)));
         setExalted(view.getBoolean(EXALTED_KEY, false));
-<<<<<<< Updated upstream
-<<<<<<< Updated upstream
-<<<<<<< Updated upstream
-=======
-=======
->>>>>>> Stashed changes
-=======
->>>>>>> Stashed changes
         openedAt = view.getLong("OpenedAt", -1L);
         crunchEnd = view.getLong("CrunchEnd", 0L);
         crunchOriginal = RoomPersistence.boxFromString(view.getString("CrunchOriginal", ""));
         RoomPersistence.uuidsFromString(reversedEntities, view.getString("Reversed", ""));
         SpiritumCompat.loadOwners(spiritOwners, view.getString("SpiritOwners", ""));
-<<<<<<< Updated upstream
-<<<<<<< Updated upstream
->>>>>>> Stashed changes
-=======
->>>>>>> Stashed changes
-=======
->>>>>>> Stashed changes
     }
 
     @Override
@@ -372,37 +289,18 @@ public class TrickRoomEntity extends Entity {
         view.putInt(MAX_Z_KEY, this.dataTracker.get(MAX_Z));
         view.putInt(FADE_TICKS_KEY, this.dataTracker.get(FADE_TICKS));
         view.putBoolean(EXALTED_KEY, isExalted());
-<<<<<<< Updated upstream
-<<<<<<< Updated upstream
-<<<<<<< Updated upstream
-=======
-=======
->>>>>>> Stashed changes
-=======
->>>>>>> Stashed changes
         view.putLong("OpenedAt", openedAt);
         view.putLong("CrunchEnd", crunchEnd);
         view.putString("CrunchOriginal", crunchOriginal == null ? "" : RoomPersistence.boxToString(crunchOriginal));
         view.putString("Reversed", RoomPersistence.uuidsToString(reversedEntities));
         view.putString("SpiritOwners", SpiritumCompat.saveOwners(spiritOwners));
-<<<<<<< Updated upstream
-<<<<<<< Updated upstream
->>>>>>> Stashed changes
-=======
->>>>>>> Stashed changes
-=======
->>>>>>> Stashed changes
     }
 
     private void reverseEffectsForNewEntrants(ServerWorld world) {
         Collection<LivingEntity> entities = world.getEntitiesByClass(
                 LivingEntity.class,
                 getEffectBounds(),
-<<<<<<< Updated upstream
-                entity -> entity.isAlive() && reversedEntities.add(entity.getUuid())
-=======
                 entity -> entity.isAlive() && !Immunity.isImmune(entity) && reversedEntities.add(entity.getUuid())
->>>>>>> Stashed changes
         );
         for (LivingEntity entity : entities) {
             StatusEffectInstance[] effects = entity.getStatusEffects().toArray(StatusEffectInstance[]::new);
@@ -410,13 +308,10 @@ public class TrickRoomEntity extends Entity {
                 entity.clearStatusEffects();
                 entity.clearStatusEffects();
                 for (StatusEffectInstance effect : effects) {
-<<<<<<< Updated upstream
-=======
                     if (effect.getEffectType().equals(StatusEffects.GLOWING) && effect.isInfinite() && effect.isAmbient()) {
                         entity.addStatusEffect(effect);
                         continue;
                     }
->>>>>>> Stashed changes
                     entity.addStatusEffect(isExalted() ? ModStatusEffects.shift(effect) : ModStatusEffects.reverse(effect));
                 }
             });

@@ -1,13 +1,5 @@
 package moth.trickroom.item;
 
-<<<<<<< Updated upstream
-<<<<<<< Updated upstream
-<<<<<<< Updated upstream
-=======
-=======
->>>>>>> Stashed changes
-=======
->>>>>>> Stashed changes
 import moth.trickroom.compat.SpiritumCompat;
 import net.minecraft.component.type.TooltipDisplayComponent;
 import net.minecraft.entity.player.PlayerEntity;
@@ -20,37 +12,19 @@ import net.minecraft.sound.SoundEvents;
 import net.minecraft.text.Text;
 import net.minecraft.util.ClickType;
 import net.minecraft.util.Formatting;
-<<<<<<< Updated upstream
-=======
 import moth.trickroom.util.ModAdvancements;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EquipmentSlot;
 import net.minecraft.server.network.ServerPlayerEntity;
 import org.jspecify.annotations.Nullable;
->>>>>>> Stashed changes
 
 import java.util.List;
 import java.util.function.Consumer;
 
-<<<<<<< Updated upstream
-<<<<<<< Updated upstream
->>>>>>> Stashed changes
-=======
->>>>>>> Stashed changes
-=======
->>>>>>> Stashed changes
 public class ExaltedTrickRoomItem extends TrickRoomItem {
     public ExaltedTrickRoomItem(Settings settings) {
         super(settings);
     }
-<<<<<<< Updated upstream
-<<<<<<< Updated upstream
-<<<<<<< Updated upstream
-=======
-=======
->>>>>>> Stashed changes
-=======
->>>>>>> Stashed changes
 
     @Override
     public boolean onClicked(ItemStack holder, ItemStack cursor, Slot slot, ClickType click, PlayerEntity player,
@@ -105,12 +79,6 @@ public class ExaltedTrickRoomItem extends TrickRoomItem {
             tooltip.accept(Text.literal(" +" + (gems.size() - 5) + " more").formatted(Formatting.DARK_GRAY));
         }
     }
-<<<<<<< Updated upstream
-<<<<<<< Updated upstream
->>>>>>> Stashed changes
-=======
->>>>>>> Stashed changes
-=======
     @Override
     public void inventoryTick(ItemStack stack, ServerWorld world, Entity entity, @Nullable EquipmentSlot slot) {
         super.inventoryTick(stack, world, entity, slot);
@@ -129,5 +97,4 @@ public class ExaltedTrickRoomItem extends TrickRoomItem {
             }
         }
     }
->>>>>>> Stashed changes
 }

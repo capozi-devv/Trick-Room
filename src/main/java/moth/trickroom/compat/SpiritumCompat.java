@@ -2,10 +2,7 @@ package moth.trickroom.compat;
 
 import moth.trickroom.entity.TrickRoomEntity;
 import moth.trickroom.item.ModItems;
-<<<<<<< Updated upstream
-=======
 import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
->>>>>>> Stashed changes
 import moth.trickroom.util.TrickRoomNbt;
 import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
 import net.fabricmc.loader.api.FabricLoader;
@@ -57,8 +54,6 @@ public final class SpiritumCompat {
         ServerLivingEntityEvents.AFTER_DEATH.register((entity, source) -> {
             if (entity instanceof ServerPlayerEntity player) {
                 onPlayerDeath(player);
-<<<<<<< Updated upstream
-=======
 
                 ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> {
                     ServerPlayerEntity joined = handler.player;
@@ -67,7 +62,6 @@ public final class SpiritumCompat {
                         joined.removeStatusEffect(StatusEffects.GLOWING);
                     }
                 });
->>>>>>> Stashed changes
             }
         });
     }
@@ -244,67 +238,6 @@ public final class SpiritumCompat {
         return null;
     }
 
-<<<<<<< Updated upstream
-    public static void tick(TrickRoomEntity room, ServerWorld world) {
-        if (!LOADED || room.age % 5 != 0) {
-            return;
-        }
-        Set<UUID> applied = GLOWING.get(room.getUuid());
-        if (room.spiritOwners.isEmpty() && applied == null) {
-            return;
-        }
-        if (applied == null) {
-            applied = new HashSet<>();
-            GLOWING.put(room.getUuid(), applied);
-        }
-        boolean active = room.hasRoomBounds() && !room.isFadingOut();
-        for (ServerPlayerEntity player : world.getPlayers()) {
-            boolean target = active && player.isAlive() && !player.isSpectator()
-                    && room.spiritOwners.contains(player.getUuid()) && room.contains(player);
-            StatusEffectInstance glow = player.getStatusEffect(StatusEffects.GLOWING);
-            boolean ours = glow != null && glow.isInfinite() && glow.isAmbient();
-            if (target) {
-                if (glow == null) {
-                    ModStatusEffects.runWithoutRoomReversal(() ->
-                            player.addStatusEffect(new StatusEffectInstance(StatusEffects.GLOWING, -1, 0, true, false, true)));
-                    applied.add(player.getUuid());
-                } else if (ours) {
-                    applied.add(player.getUuid());
-                }
-<<<<<<< Updated upstream
-            } else if (applied.remove(player.getUuid()) && ours) {
-                player.removeStatusEffect(StatusEffects.GLOWING);
-=======
-            } else if (ours) {
-                player.removeStatusEffect(StatusEffects.GLOWING);
-                applied.remove(player.getUuid());
->>>>>>> Stashed changes
-            }
-        }
-        if (applied.isEmpty() && room.spiritOwners.isEmpty()) {
-            GLOWING.remove(room.getUuid());
-        }
-    }
-
-    public static void onRoomRemoved(TrickRoomEntity room) {
-        Set<UUID> applied = GLOWING.remove(room.getUuid());
-        if (applied == null || !(room.getEntityWorld() instanceof ServerWorld world)) {
-            return;
-        }
-        for (UUID uuid : applied) {
-            ServerPlayerEntity player = world.getServer().getPlayerManager().getPlayer(uuid);
-            if (player == null) {
-                continue;
-            }
-            StatusEffectInstance glow = player.getStatusEffect(StatusEffects.GLOWING);
-            if (glow != null && glow.isInfinite() && glow.isAmbient()) {
-                player.removeStatusEffect(StatusEffects.GLOWING);
-            }
-        }
-    }
-
-=======
->>>>>>> Stashed changes
     public static String saveOwners(Set<UUID> owners) {
         return owners.stream().map(UUID::toString).collect(Collectors.joining(","));
     }
