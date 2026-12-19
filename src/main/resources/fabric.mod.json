@@ -2,10 +2,12 @@
 	"schemaVersion": 1,
 	"id": "trickroom",
 	"version": "${version}",
-	"name": "Trick Room",
-	"description": "Baby Menagerie",
+	"name": "EXALTED TRICKROOM",
+	"description": "the room of tricks 2 exalted boogaloo",
 	"authors": [
-		"Moth"
+		"Moth",
+		"capozi.devv",
+		"Rotstaub/Yuuki"
 	],
 	"contact": {
 
@@ -18,6 +20,9 @@
 		],
 		"client": [
 			"moth.trickroom.client.TrickRoomClient"
+		],
+		"voicechat": [
+			"moth.trickroom.compat.TrickRoomVoicechatPlugin"
 		]
 	},
 	"mixins": [

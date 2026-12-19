@@ -6,6 +6,7 @@ import moth.trickroom.entity.TrickRoomEntity;
 import moth.trickroom.network.TrickRoomFlashPacket;
 import moth.trickroom.sound.ModSounds;
 import moth.trickroom.util.TrickRoomNbt;
+import moth.trickroom.util.Immunity;
 import net.minecraft.component.type.TooltipDisplayComponent;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.LivingEntity;
@@ -16,6 +17,8 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.item.ItemUsageContext;
 import net.minecraft.item.tooltip.TooltipType;
 import net.minecraft.nbt.NbtCompound;
+import net.minecraft.network.packet.s2c.play.EntityVelocityUpdateS2CPacket;
+import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.world.ServerWorld;
 import net.minecraft.sound.SoundCategory;
@@ -80,7 +83,13 @@ public class TrickRoomItem extends Item {
             case FREEZE_MODE -> this instanceof ExaltedTrickRoomItem
                     ? Text.literal("[Crunch]").formatted(Formatting.DARK_RED)
                     : Text.literal("[Freeze]").formatted(Formatting.DARK_PURPLE);
+<<<<<<< Updated upstream
             default -> Text.literal("[Swap]").formatted(Formatting.GOLD);
+=======
+            default -> this instanceof ExaltedTrickRoomItem
+                    ? Text.literal("[Rewind]").formatted(Formatting.RED)
+                    : Text.literal("[Swap]").formatted(Formatting.GOLD);
+>>>>>>> Stashed changes
         };
         tooltip.accept(Text.translatable("tooltip.trickroom.trick_room").formatted(Formatting.GRAY).append(mode));
         if (isTemporary(stack)) {
@@ -107,7 +116,13 @@ public class TrickRoomItem extends Item {
         boolean crunch = mode == FREEZE_MODE && this instanceof ExaltedTrickRoomItem;
         boolean activated = activateMode(serverWorld, user, room, mode);
         if (activated && !user.getAbilities().creativeMode) {
+<<<<<<< Updated upstream
             int cd = crunch ? moth.trickroom.ability.Crunch.SHRUNK_TICKS + moth.trickroom.ability.Crunch.COOLDOWN_TICKS
+=======
+            boolean rewind = mode == SWAP_MODE && this instanceof ExaltedTrickRoomItem;
+            int cd = crunch ? moth.trickroom.ability.Crunch.SHRUNK_TICKS + moth.trickroom.ability.Crunch.COOLDOWN_TICKS
+                    : rewind ? moth.trickroom.ability.Rewind.COOLDOWN_TICKS
+>>>>>>> Stashed changes
                     : Math.round(300 * getSizeMultiplier(stack));
             user.getItemCooldownManager().set(stack, cd);
             if (crunch) {
@@ -137,14 +152,20 @@ public class TrickRoomItem extends Item {
             case FREEZE_MODE -> this instanceof ExaltedTrickRoomItem
                     ? moth.trickroom.ability.Crunch.cast(world, user, room)
                     : freezePlayers(world, user, room);
+<<<<<<< Updated upstream
             default -> swapWithRandomLivingEntity(world, user, room);
+=======
+            default -> this instanceof ExaltedTrickRoomItem
+                    ? moth.trickroom.ability.Rewind.cast(world, user, room)
+                    : swapWithRandomLivingEntity(world, user, room);
+>>>>>>> Stashed changes
         };
     }
     private boolean swapWithRandomLivingEntity(ServerWorld world, PlayerEntity user, TrickRoomEntity room) {
         List<LivingEntity> targets = world.getEntitiesByClass(
                 LivingEntity.class,
                 room.getRoomBounds().contract(1.0D),
-                entity -> entity.isAlive() && entity != user
+                entity -> entity.isAlive() && entity != user && !Immunity.isImmune(entity)
         );
         if (targets.isEmpty()) {
             return false;
@@ -159,14 +180,24 @@ public class TrickRoomItem extends Item {
         return true;
     }
 
+    private static final float PUSH_FALL_DISTANCE = 8.0F;
+
     private boolean pushEntities(ServerWorld world, PlayerEntity user, TrickRoomEntity room) {
-        List<Entity> entities = world.getOtherEntities(user, room.getRoomBounds(), Entity::isAlive);
+        List<Entity> entities = world.getOtherEntities(user, room.getRoomBounds(),
+                entity -> entity.isAlive() && !Immunity.isImmune(entity)
+                        && !(entity instanceof PlayerEntity target && (target.isCreative() || target.isSpectator())));
         if (entities.isEmpty()) {
             return false;
         }
         for (Entity entity : entities) {
             entity.setVelocity(user.getRotationVector().multiply(5.0D));
             entity.velocityDirty = true;
+            if (entity instanceof LivingEntity) {
+                entity.fallDistance = Math.max(entity.fallDistance, PUSH_FALL_DISTANCE);
+            }
+            if (entity instanceof ServerPlayerEntity target) {
+                target.networkHandler.sendPacket(new EntityVelocityUpdateS2CPacket(target));
+            }
         }
         return true;
     }
@@ -175,7 +206,7 @@ public class TrickRoomItem extends Item {
         List<PlayerEntity> targets = world.getEntitiesByClass(
                 PlayerEntity.class,
                 room.getRoomBounds(),
-                LivingEntity::isAlive
+                entity -> entity.isAlive() && !Immunity.isImmune(entity)
         );
         if (targets.isEmpty()) {
             return false;
@@ -216,6 +247,10 @@ public class TrickRoomItem extends Item {
                 EchoOfTheRetrosonusItem.grant(player, room.getUuid());
 <<<<<<< Updated upstream
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
+=======
+                moth.trickroom.compat.SpiritumCompat.onRoomOpened(room, stack);
+>>>>>>> Stashed changes
 =======
                 moth.trickroom.compat.SpiritumCompat.onRoomOpened(room, stack);
 >>>>>>> Stashed changes
@@ -259,6 +294,7 @@ public class TrickRoomItem extends Item {
     @Override
     public void inventoryTick(ItemStack stack, ServerWorld world, Entity entity, @Nullable EquipmentSlot slot) {
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
         TrickRoomEntity room = findBoundRoom(world, stack);
         if (room != null) {
             int timeLeft = 12000 - room.age;
@@ -277,6 +313,8 @@ public class TrickRoomItem extends Item {
         }
 
 =======
+=======
+>>>>>>> Stashed changes
         NbtCompound nbt = TrickRoomNbt.get(stack);
         if (nbt != null && entity instanceof PlayerEntity player) {
             long left = nbt.getLong("CrunchReadyAt", 0L) - world.getTime();
@@ -294,6 +332,9 @@ public class TrickRoomItem extends Item {
                 player.sendMessage(Text.translatable("tip.timer", "§4" + countdown), true);
             }
         }
+<<<<<<< Updated upstream
+>>>>>>> Stashed changes
+=======
 >>>>>>> Stashed changes
     }
 

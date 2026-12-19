@@ -10,7 +10,8 @@
     "TrickRoomEntityCollisionMixin",
     "TrickRoomProjectileCollisionMixin",
     "TrickRoomStatusEffectMixin",
-    "TridentItemMixin"
+    "TridentItemMixin",
+    "EchoDamageMixin"
   ],
   "client": [
     "client.KeyboardMixin",

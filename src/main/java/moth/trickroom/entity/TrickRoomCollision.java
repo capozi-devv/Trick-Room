@@ -1,6 +1,7 @@
 package moth.trickroom.entity;
 
 import moth.trickroom.TrickRoomMod;
+import moth.trickroom.util.Immunity;
 import net.fabricmc.loader.impl.util.log.Log;
 import net.fabricmc.loader.impl.util.log.LogCategory;
 import net.minecraft.entity.Entity;
@@ -43,6 +44,7 @@ public final class TrickRoomCollision {
     }
 
     public static List<VoxelShape> collisionShapes(Entity entity, Box entityBoundingBox, World world, Vec3d movement) {
+        if (Immunity.isImmune(entity)) { return List.of(); }
         if (movement.lengthSquared() < MIN_MOVEMENT_LENGTH_SQUARED) {
             return List.of();
         }
@@ -56,6 +58,7 @@ public final class TrickRoomCollision {
     }
 
     public static Vec3d clampExitMovement(Entity entity, Vec3d movement) {
+        if (Immunity.isImmune(entity)) { return movement; }
         if (movement.lengthSquared() < MIN_MOVEMENT_LENGTH_SQUARED) {
             return movement;
         }

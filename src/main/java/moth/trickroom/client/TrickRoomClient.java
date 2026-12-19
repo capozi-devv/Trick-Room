@@ -1,12 +1,16 @@
 package moth.trickroom.client;
 
 import moth.trickroom.client.render.FlashOverlayRenderer;
+import moth.trickroom.client.render.RewindRodRenderer;
 import moth.trickroom.client.render.TrickRoomShaders;
 import moth.trickroom.client.render.TrickRoomEntityRenderer;
 import moth.trickroom.entity.ModEntityTypes;
 import moth.trickroom.effect.ModStatusEffects;
 import moth.trickroom.item.ModItems;
 import moth.trickroom.network.TrickRoomFlashPacket;
+import moth.trickroom.network.ImmunitySyncPacket;
+import moth.trickroom.util.Immunity;
+import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.item.v1.ItemTooltipCallback;
@@ -29,9 +33,14 @@ public class TrickRoomClient implements ClientModInitializer {
     public void onInitializeClient() {
         TrickRoomShaders.register();
         EntityRendererFactories.register(ModEntityTypes.TRICK_ROOM, TrickRoomEntityRenderer::new);
+        EntityRendererFactories.register(ModEntityTypes.REWIND_ROD, RewindRodRenderer::new);
         ClientPlayNetworking.registerGlobalReceiver(TrickRoomFlashPacket.ID, (payload, context) ->
                 context.client().execute(() -> FlashOverlayRenderer.triggerFlash(payload.exalted()))
         );
+        ClientPlayNetworking.registerGlobalReceiver(ImmunitySyncPacket.ID, (payload, context) ->
+                context.client().execute(() -> Immunity.replaceFromServer(payload.players()))
+        );
+        ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> Immunity.clearOnClient());
         FlashOverlayRenderer.init();
         WorldRenderEvents.BEFORE_TRANSLUCENT.register(TrickRoomEntityRenderer::renderLast);
         ClientTickEvents.END_CLIENT_TICK.register(client -> {

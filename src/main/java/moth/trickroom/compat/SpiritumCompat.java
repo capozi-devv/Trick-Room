@@ -2,6 +2,10 @@ package moth.trickroom.compat;
 
 import moth.trickroom.entity.TrickRoomEntity;
 import moth.trickroom.item.ModItems;
+<<<<<<< Updated upstream
+=======
+import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
+>>>>>>> Stashed changes
 import moth.trickroom.util.TrickRoomNbt;
 import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
 import net.fabricmc.loader.api.FabricLoader;
@@ -53,6 +57,17 @@ public final class SpiritumCompat {
         ServerLivingEntityEvents.AFTER_DEATH.register((entity, source) -> {
             if (entity instanceof ServerPlayerEntity player) {
                 onPlayerDeath(player);
+<<<<<<< Updated upstream
+=======
+
+                ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> {
+                    ServerPlayerEntity joined = handler.player;
+                    StatusEffectInstance glow = joined.getStatusEffect(StatusEffects.GLOWING);
+                    if (glow != null && glow.isInfinite() && glow.isAmbient()) {
+                        joined.removeStatusEffect(StatusEffects.GLOWING);
+                    }
+                });
+>>>>>>> Stashed changes
             }
         });
     }
@@ -229,6 +244,7 @@ public final class SpiritumCompat {
         return null;
     }
 
+<<<<<<< Updated upstream
     public static void tick(TrickRoomEntity room, ServerWorld world) {
         if (!LOADED || room.age % 5 != 0) {
             return;
@@ -287,6 +303,8 @@ public final class SpiritumCompat {
         }
     }
 
+=======
+>>>>>>> Stashed changes
     public static String saveOwners(Set<UUID> owners) {
         return owners.stream().map(UUID::toString).collect(Collectors.joining(","));
     }

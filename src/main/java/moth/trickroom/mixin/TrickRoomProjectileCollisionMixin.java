@@ -2,6 +2,7 @@ package moth.trickroom.mixin;
 
 import moth.trickroom.TrickRoomMod;
 import moth.trickroom.entity.TrickRoomCollision;
+import moth.trickroom.util.Immunity;
 import net.minecraft.entity.projectile.ProjectileEntity;
 import net.minecraft.entity.projectile.thrown.EnderPearlEntity;
 import net.minecraft.util.hit.BlockHitResult;
@@ -24,7 +25,7 @@ public abstract class TrickRoomProjectileCollisionMixin {
     private void trickroom$stopProjectileAtBarrier(CallbackInfo ci) {
         if (TrickRoomMod.trickRoomEntities.isEmpty()) return;
         ProjectileEntity projectile = (ProjectileEntity) (Object) this;
-        if (projectile.getEntityWorld().isClient() || projectile.isRemoved()) {
+        if (projectile.getEntityWorld().isClient() || projectile.isRemoved() || Immunity.isImmune(projectile.getOwner())) {
             return;
         }
 

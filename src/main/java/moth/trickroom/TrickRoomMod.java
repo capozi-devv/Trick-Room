@@ -9,6 +9,7 @@ import moth.trickroom.item.ModItems;
 import moth.trickroom.network.TrickRoomFlashPacket;
 import moth.trickroom.network.TrickRoomModePacket;
 import moth.trickroom.sound.ModSounds;
+import moth.trickroom.network.ImmunitySyncPacket;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.event.player.AttackEntityCallback;
@@ -41,6 +42,7 @@ public final class TrickRoomMod implements ModInitializer {
         DataComponentTypeInit.init();
 <<<<<<< Updated upstream
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
 =======
         moth.trickroom.compat.SpiritumCompat.register();
 >>>>>>> Stashed changes
@@ -48,6 +50,14 @@ public final class TrickRoomMod implements ModInitializer {
         moth.trickroom.compat.SpiritumCompat.register();
 >>>>>>> Stashed changes
         moth.trickroom.ability.Crunch.register();
+=======
+        moth.trickroom.compat.SpiritumCompat.register();
+        moth.trickroom.ability.Crunch.register();
+        moth.trickroom.ability.Rewind.register();
+        moth.trickroom.entity.BarrierGuard.register();
+        moth.trickroom.util.Immunity.register();
+        PayloadTypeRegistry.playS2C().register(ImmunitySyncPacket.ID, ImmunitySyncPacket.CODEC);
+>>>>>>> Stashed changes
         PayloadTypeRegistry.playC2S().register(TrickRoomModePacket.ID, TrickRoomModePacket.CODEC);
         PayloadTypeRegistry.playS2C().register(TrickRoomFlashPacket.ID, TrickRoomFlashPacket.CODEC);
         ServerPlayNetworking.registerGlobalReceiver(TrickRoomModePacket.ID, TrickRoomModePacket::receive);

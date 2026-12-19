@@ -20,6 +20,7 @@ loom {
 repositories {
 	mavenCentral()
 	maven { url = 'https://maven.fabricmc.net/' }
+	maven { url = 'https://maven.maxhenkel.de/repository/public' }
     maven {
         name = "RiftRealms"
         url = "https://maven.riftrealms.de/releases"
@@ -33,6 +34,7 @@ repositories {
 dependencies {
 	minecraft "com.mojang:minecraft:${minecraftVersion}"
 	mappings  "net.fabricmc:yarn:${yarnMappings}:v2"
+	compileOnly "de.maxhenkel.voicechat:voicechat-api:2.6.0"
 	modImplementation "net.fabricmc:fabric-loader:${loaderVersion}"
 	modImplementation "net.fabricmc.fabric-api:fabric-api:${fabricVersion}"
     modImplementation fileTree(dir: 'libs', include: ['*.jar'])

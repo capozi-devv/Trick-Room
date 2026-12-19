@@ -1,0 +1,19 @@
+{
+  "display": {
+    "icon": {
+      "id": "trickroom:trick_room"
+    },
+    "title": "Trick Room",
+    "description": "Step into the room.",
+    "background": "minecraft:gui/advancements/backgrounds/end",
+    "frame": "task",
+    "show_toast": false,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "tick": {
+      "trigger": "minecraft:tick"
+    }
+  }
+}

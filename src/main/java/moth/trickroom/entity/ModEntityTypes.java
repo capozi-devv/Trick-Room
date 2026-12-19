@@ -12,6 +12,19 @@ public final class ModEntityTypes {
     private static final RegistryKey<EntityType<?>> TRICK_ROOM_KEY =
             RegistryKey.of(RegistryKeys.ENTITY_TYPE, TrickRoomMod.id("trick_room"));
 
+    private static final RegistryKey<EntityType<?>> REWIND_ROD_KEY =
+            RegistryKey.of(RegistryKeys.ENTITY_TYPE, TrickRoomMod.id("rewind_rod"));
+
+    public static final EntityType<RewindRodEntity> REWIND_ROD = Registry.register(
+            Registries.ENTITY_TYPE,
+            REWIND_ROD_KEY,
+            EntityType.Builder.create(RewindRodEntity::new, SpawnGroup.MISC)
+                    .dimensions(0.3F, 4.0F)
+                    .makeFireImmune()
+                    .maxTrackingRange(64)
+                    .build(REWIND_ROD_KEY)
+    );
+
     public static final EntityType<TrickRoomEntity> TRICK_ROOM = Registry.register(
             Registries.ENTITY_TYPE,
             TRICK_ROOM_KEY,

@@ -1,8 +1,17 @@
 package moth.trickroom.item;
 
 import moth.trickroom.TrickRoomMod;
+<<<<<<< Updated upstream
 import moth.trickroom.entity.TrickRoomEntity;
 import moth.trickroom.util.TrickRoomNbt;
+=======
+import net.minecraft.entity.damage.DamageSource;
+import moth.trickroom.entity.TrickRoomEntity;
+import moth.trickroom.util.TrickRoomNbt;
+import moth.trickroom.network.ImmunitySyncPacket;
+import moth.trickroom.util.Immunity;
+import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
+>>>>>>> Stashed changes
 import net.minecraft.component.type.AttributeModifierSlot;
 import net.minecraft.component.type.AttributeModifiersComponent;
 import net.minecraft.entity.Entity;
@@ -10,6 +19,10 @@ import net.minecraft.entity.EquipmentSlot;
 import net.minecraft.entity.attribute.EntityAttributeModifier;
 import net.minecraft.entity.attribute.EntityAttributes;
 import net.minecraft.entity.player.PlayerEntity;
+<<<<<<< Updated upstream
+=======
+import net.minecraft.entity.LivingEntity;
+>>>>>>> Stashed changes
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.ToolMaterial;
@@ -26,10 +39,18 @@ import java.util.UUID;
 public class EchoOfTheRetrosonusItem extends Item {
     private static final String ROOM_KEY = "EchoRoom";
     private static final String OWNER_KEY = "EchoOwner";
+<<<<<<< Updated upstream
     // gives a freshly joined player's room time to load before the sword becomes an orphan
     private static final int LOAD_GRACE_TICKS = 100;
     private static final double ATTACK_DAMAGE = 8.5D - 1.0D;
     private static final double ATTACK_SPEED = 1.5D - 4.0D;
+=======
+    private static final int LOAD_GRACE_TICKS = 100;   // gives a freshly joined player's room time to load before the sword becomes an orphan
+    private static final float BASE_DAMAGE = 8.0F;
+    private static final float MARKED_DAMAGE = 10.0F;
+    private static final double ATTACK_DAMAGE = BASE_DAMAGE - 1.0D;
+    private static final double ATTACK_SPEED = 1.4D - 4.0D;
+>>>>>>> Stashed changes
     private static final double EXTRA_REACH = 0.5D;
 
     public EchoOfTheRetrosonusItem(Settings settings) {
@@ -69,6 +90,25 @@ public class EchoOfTheRetrosonusItem extends Item {
         player.sendMessage(Text.literal("The Echo finds no space to take form... This doesnt work capozi stinks").formatted(Formatting.ITALIC, Formatting.GRAY), true);
     }
 
+<<<<<<< Updated upstream
+=======
+    public static float markedBonus(ServerPlayerEntity target, DamageSource source) {
+        if (Immunity.isImmune(target)) return 0.0F;
+        if (!(source.getAttacker() instanceof LivingEntity attacker)) return 0.0F;
+        ItemStack held = attacker.getMainHandStack();
+        UUID roomUuid = held.isOf(ModItems.ECHO_OF_THE_RETROSONUS) ? readUuid(held, ROOM_KEY) : null;
+        if (roomUuid == null) {
+            return 0.0F;
+        }
+        for (ServerWorld world : attacker.getEntityWorld().getServer().getWorlds()) {
+            if (world.getEntity(roomUuid) instanceof TrickRoomEntity room) {
+                return room.spiritOwners.contains(target.getUuid()) ? MARKED_DAMAGE - BASE_DAMAGE : 0.0F;
+            }
+        }
+        return 0.0F;
+    }
+
+>>>>>>> Stashed changes
     public static void revoke(MinecraftServer server, UUID roomUuid) {
         String room = roomUuid.toString();
         for (ServerPlayerEntity player : server.getPlayerManager().getPlayerList()) {

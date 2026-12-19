@@ -5,7 +5,12 @@ import moth.trickroom.effect.ModStatusEffects;
 import moth.trickroom.network.TrickRoomFlashPacket;
 import moth.trickroom.compat.SpiritumCompat;
 import moth.trickroom.util.RoomPersistence;
+<<<<<<< Updated upstream
+=======
+import moth.trickroom.util.Immunity;
+>>>>>>> Stashed changes
 import net.minecraft.component.DataComponentTypes;
+import net.minecraft.entity.effect.StatusEffects;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityType;
 import net.minecraft.entity.LivingEntity;
@@ -15,6 +20,7 @@ import net.minecraft.entity.data.DataTracker;
 import net.minecraft.entity.data.TrackedData;
 import net.minecraft.entity.data.TrackedDataHandlerRegistry;
 import net.minecraft.entity.effect.StatusEffectInstance;
+import net.minecraft.entity.effect.StatusEffects;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.fluid.Fluid;
 import net.minecraft.item.ItemStack;
@@ -57,6 +63,7 @@ public class TrickRoomEntity extends Entity {
 <<<<<<< Updated upstream
 <<<<<<< Updated upstream
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
     private static final TrackedData<Boolean> EXALTED = DataTracker.registerData(TrickRoomEntity.class, TrackedDataHandlerRegistry.BOOLEAN);
 =======
     public static final TrackedData<Boolean> EXALTED = DataTracker.registerData(TrickRoomEntity.class, TrackedDataHandlerRegistry.BOOLEAN);
@@ -71,6 +78,13 @@ public class TrickRoomEntity extends Entity {
     public static final TrackedData<Boolean> EXALTED = DataTracker.registerData(TrickRoomEntity.class, TrackedDataHandlerRegistry.BOOLEAN);
 
     public final Set<UUID> spiritOwners = new HashSet<>();
+>>>>>>> Stashed changes
+=======
+    public static final TrackedData<Boolean> EXALTED = DataTracker.registerData(TrickRoomEntity.class, TrackedDataHandlerRegistry.BOOLEAN);
+
+
+    public final Set<UUID> spiritOwners = new HashSet<>();
+
 >>>>>>> Stashed changes
     private final Set<UUID> reversedEntities = new HashSet<>();
     private long openedAt = -1L;
@@ -112,7 +126,10 @@ public class TrickRoomEntity extends Entity {
         if (this.getEntityWorld() instanceof ServerWorld serverWorld) {
             reverseEffectsForNewEntrants(serverWorld);
             if (isExalted()) {
+<<<<<<< Updated upstream
                 SpiritumCompat.tick(this, serverWorld);
+=======
+>>>>>>> Stashed changes
             }
             if (openedAt < 0L) {
                 openedAt = serverWorld.getTime();
@@ -124,12 +141,15 @@ public class TrickRoomEntity extends Entity {
                 restoreCrunch();
             }
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
         }
         if (dataTracker.get(EXALTED)) {
 
             if (this.age >= 12000) {
                 beginFadeOut();
             }
+=======
+>>>>>>> Stashed changes
 =======
 >>>>>>> Stashed changes
         }
@@ -158,7 +178,10 @@ public class TrickRoomEntity extends Entity {
 
 <<<<<<< Updated upstream
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
 =======
+=======
+>>>>>>> Stashed changes
 =======
 >>>>>>> Stashed changes
     public boolean isCrunched() {
@@ -179,6 +202,9 @@ public class TrickRoomEntity extends Entity {
     }
 
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
+>>>>>>> Stashed changes
+=======
 >>>>>>> Stashed changes
 =======
 >>>>>>> Stashed changes
@@ -238,11 +264,23 @@ public class TrickRoomEntity extends Entity {
     }
 
     public boolean contains(Entity entity) {
+<<<<<<< Updated upstream
         return hasRoomBounds() && getEffectBounds().intersects(entity.getBoundingBox());
     }
 
     public boolean insideBarrier(Entity entity) {
         return hasRoomBounds() && getRoomBounds().intersects(entity.getBoundingBox());
+=======
+        return hasRoomBounds() && getEffectBounds().intersects(entity.getBoundingBox()) && !Immunity.isImmune(entity);
+    }
+
+    public boolean insideBarrier(Entity entity) {
+        return hasRoomBounds() && getRoomBounds().intersects(entity.getBoundingBox()) && !Immunity.isImmune(entity);
+    }
+
+    public int ticksLeft(long now) {
+        return openedAt < 0 ? 12000 : (int) Math.max(0, 12000 - (now - openedAt));
+>>>>>>> Stashed changes
     }
 
     public int ticksLeft(long now) {
@@ -304,7 +342,10 @@ public class TrickRoomEntity extends Entity {
         setExalted(view.getBoolean(EXALTED_KEY, false));
 <<<<<<< Updated upstream
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
 =======
+=======
+>>>>>>> Stashed changes
 =======
 >>>>>>> Stashed changes
         openedAt = view.getLong("OpenedAt", -1L);
@@ -313,6 +354,9 @@ public class TrickRoomEntity extends Entity {
         RoomPersistence.uuidsFromString(reversedEntities, view.getString("Reversed", ""));
         SpiritumCompat.loadOwners(spiritOwners, view.getString("SpiritOwners", ""));
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
+>>>>>>> Stashed changes
+=======
 >>>>>>> Stashed changes
 =======
 >>>>>>> Stashed changes
@@ -330,7 +374,10 @@ public class TrickRoomEntity extends Entity {
         view.putBoolean(EXALTED_KEY, isExalted());
 <<<<<<< Updated upstream
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
 =======
+=======
+>>>>>>> Stashed changes
 =======
 >>>>>>> Stashed changes
         view.putLong("OpenedAt", openedAt);
@@ -339,6 +386,9 @@ public class TrickRoomEntity extends Entity {
         view.putString("Reversed", RoomPersistence.uuidsToString(reversedEntities));
         view.putString("SpiritOwners", SpiritumCompat.saveOwners(spiritOwners));
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
+>>>>>>> Stashed changes
+=======
 >>>>>>> Stashed changes
 =======
 >>>>>>> Stashed changes
@@ -348,7 +398,11 @@ public class TrickRoomEntity extends Entity {
         Collection<LivingEntity> entities = world.getEntitiesByClass(
                 LivingEntity.class,
                 getEffectBounds(),
+<<<<<<< Updated upstream
                 entity -> entity.isAlive() && reversedEntities.add(entity.getUuid())
+=======
+                entity -> entity.isAlive() && !Immunity.isImmune(entity) && reversedEntities.add(entity.getUuid())
+>>>>>>> Stashed changes
         );
         for (LivingEntity entity : entities) {
             StatusEffectInstance[] effects = entity.getStatusEffects().toArray(StatusEffectInstance[]::new);
@@ -356,6 +410,13 @@ public class TrickRoomEntity extends Entity {
                 entity.clearStatusEffects();
                 entity.clearStatusEffects();
                 for (StatusEffectInstance effect : effects) {
+<<<<<<< Updated upstream
+=======
+                    if (effect.getEffectType().equals(StatusEffects.GLOWING) && effect.isInfinite() && effect.isAmbient()) {
+                        entity.addStatusEffect(effect);
+                        continue;
+                    }
+>>>>>>> Stashed changes
                     entity.addStatusEffect(isExalted() ? ModStatusEffects.shift(effect) : ModStatusEffects.reverse(effect));
                 }
             });

@@ -14,7 +14,11 @@ public abstract class EchoItemEntityMixin {
         ItemEntity item = (ItemEntity) (Object) this;
         if (!item.getEntityWorld().isClient() && item.getStack().isOf(ModItems.ECHO_OF_THE_RETROSONUS)) {
             item.discard();
+<<<<<<< Updated upstream
             ci.cancel();
+=======
+            ci.cancel(); //Pretty sure this doesnt work idk why tho
+>>>>>>> Stashed changes
         }
     }
 }
